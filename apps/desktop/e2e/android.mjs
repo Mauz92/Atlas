@@ -32,8 +32,20 @@ const { chromium } = await import(path.join(root, "apps/web/node_modules/playwri
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const results = [];
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
+// A phone with a secure lock screen locks itself once a step has turned the screen off; the foreground-service and UI-dump steps then fail
+// for a reason that has nothing to do with the app. Wait (up to 10 minutes) for the person to unlock it before each step.
+async function waitUnlocked() {
+  try {
+    const locked = () => /isKeyguardShowing=true/.test(shell("dumpsys window"));
+    if (!locked()) return;
+    log("INFO", "the phone is locked: unlock it (the next step needs the app on screen)");
+    for (let i = 0; i < 200 && locked(); i++) { shell("input keyevent KEYCODE_WAKEUP"); await sleep(3000); }
+  } catch { /* no device yet: the first steps run before it is needed */ }
+}
+
 async function step(name, fn) {
   const t0 = Date.now();
+  await waitUnlocked();
   try {
     const detail = await fn();
     results.push({ name, result: "PASS", ms: Date.now() - t0, detail: detail ?? null });

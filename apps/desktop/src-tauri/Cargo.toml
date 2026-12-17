@@ -1,6 +1,6 @@
 [package]
 name = "atlas-desktop"
-version = "0.1.0"
+version = "0.3.3"
 description = "Atlas desktop client (SYNC-09, ADR-0069): a thin Tauri 2 shell around the Atlas web UI and the framework-neutral desktop core"
 edition = "2021"
 publish = false

@@ -1,7 +1,7 @@
 {
   "name": "atlas-desktop",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.3.3",
   "description": "Atlas desktop client shell (SYNC-09, ADR-0069). Not part of apps/web, not run by scripts/verify.sh or CI.",
   "type": "module",
   "scripts": {
